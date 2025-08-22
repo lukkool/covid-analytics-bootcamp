@@ -41,7 +41,7 @@ def setup_augmented_data():
         cursor.execute("USE SCHEMA PUBLIC")
         print(f"Using database '{SNOWFLAKE_DEMOGRAPHICS_DB_NAME}'.")
 
-        print("Fetching official country names from JHU table...")
+        print("Fetching official country names...")
         cursor.execute(f"""
                        SELECT DISTINCT COUNTRY_REGION
                        FROM {settings.SNOWFLAKE_DATABASE}.PUBLIC.JHU_COVID_19
@@ -64,22 +64,16 @@ def setup_augmented_data():
         print("Standardizing country names to match Snowflake source...")
 
         name_mapping = {
-            'United States': 'US',
-            'United Kingdom': 'UK',
-            'South Korea': 'Korea, South',
-            'North Korea': 'Korea, North',
             "Russia": "Russian Federation"
         }
         df_clean['COUNTRY_NAME'] = df_clean['COUNTRY_NAME'].replace(name_mapping)
 
-        # Filter the Kaggle data to only include countries that are in the official list
         df_final = df_clean[df_clean['COUNTRY_NAME'].isin(official_country_names)].copy()
 
         print(f"Matched {len(df_final)} countries between Kaggle data and Snowflake.")
         print("Sample of final data to be uploaded:")
         print(df_final.head())
 
-        # --- 6. Upload the Final, Cleaned Data to Snowflake ---
         print(f"Uploading {len(df_final)} rows to table '{SNOWFLAKE_TABLE_NAME}'...")
         write_pandas(
             conn=conn,
@@ -91,7 +85,7 @@ def setup_augmented_data():
         print("--- Data Upload Successful! ---")
 
     except FileNotFoundError:
-        print(f"FATAL ERROR: The file '{CSV_FILE_PATH}' was not found in the project root.")
+        print(f"The file '{CSV_FILE_PATH}' was not found in the project root or database already exists.")
     except Exception as e:
         print(f"An error occurred: {e}")
     finally:
