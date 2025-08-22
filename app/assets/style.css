@@ -1,0 +1,73 @@
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
+    margin: 0;
+    padding: 20px;
+}
+
+.header h1 {
+    text-align: center;
+    font-weight: 300;
+    color: #007bff;
+}
+
+.kpi-container {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    gap: 20px;
+    margin: 20px 0;
+}
+.kpi-box {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    width: 33%;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.kpi-box h3 {
+    margin: 0;
+    font-size: 1em;
+    font-weight: 600;
+    color: #6c757d;
+    text-transform: uppercase;
+}
+.kpi-box p {
+    font-size: 2.2em;
+    font-weight: 700;
+    margin: 10px 0 0 0;
+    color: #212529;
+}
+
+.section-container {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 30px;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.section-container h2 {
+    margin-top: 0;
+    font-weight: 400;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 10px;
+}
+
+.Tab--selected {
+    font-weight: bold;
+}
+
+.eda-pre {
+    background-color: #e9ecef;
+    color: #212529;
+    padding: 15px;
+    border-radius: 5px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: "Courier New", Courier, monospace;
+    border: 1px solid #ced4da;
+}

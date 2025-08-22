@@ -1,0 +1,16 @@
+# .dockerignore
+
+# Python virtual environment
+.venv
+venv
+
+# Python artifacts
+__pycache__
+*.pyc
+
+# IDE and editor directories
+.idea/
+.vscode/
+
+# Local environment variables
+.env

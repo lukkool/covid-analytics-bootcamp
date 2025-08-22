@@ -1,0 +1,57 @@
+
+
+version: '3.8'
+
+services:
+
+  db-loader:
+    build: .
+    container_name: covid_db_loader
+    command: python load_demographics.py
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+
+  api:
+    build: .
+    container_name: covid_api
+    command: uvicorn app.api.main:app --host 0.0.0.0 --port 8000 --reload
+    env_file:
+      - .env
+    environment:
+      - PYTHONPATH=/app
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; s=socket.socket(); s.settimeout(1); s.connect(('localhost',8000))"]
+      interval: 10s
+      timeout: 10s
+      retries: 3
+
+    depends_on:
+      db-loader:
+        condition: service_completed_successfully
+
+  dashboard:
+    build: .
+    container_name: covid_dashboard
+    command: gunicorn -b 0.0.0.0:8050 app.main:server
+    env_file:
+      - .env
+    ports:
+      - "8050:8050"
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+      - API_URL=http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+
+networks:
+  default:
+    driver: bridge
